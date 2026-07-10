@@ -1,10 +1,11 @@
 {
-  "projectId": "herculian-amplifier-2gtt6",
-  "appId": "1:208255867702:web:c991e5aaa72181d7013197",
-  "apiKey": "AIzaSyB2ZdUFoADuwTXSay5ubE-rW0tLRpfSbf4",
-  "authDomain": "herculian-amplifier-2gtt6.firebaseapp.com",
+  "projectId": "splitsync-afa9c",
+  "appId": "1:40080835390:web:5d5a1bc7cb71081224226f",
+  "apiKey": "AIzaSyCEuHNBQkAHEsu6_wrRKKlb7ePTGmrzu6k",
+  "authDomain": "splitsync-afa9c.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-splitcommon-2e4bf60a-aec9-4bd8-98f1-f174d4c152e0",
-  "storageBucket": "herculian-amplifier-2gtt6.firebasestorage.app",
-  "messagingSenderId": "208255867702",
-  "measurementId": ""
+  "storageBucket": "splitsync-afa9c.firebasestorage.app",
+  "messagingSenderId": "40080835390",
+  "measurementId": "",
+  "oAuthClientId": "40080835390-s42925v0r7a2fnujr82hhkkdkaat8kcm.apps.googleusercontent.com"
 }

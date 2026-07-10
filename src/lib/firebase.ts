@@ -3,25 +3,24 @@ import { getFirestore, getDocFromServer, doc } from "firebase/firestore";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-  databaseId: import.meta.env.VITE_FIREBASE_DATABASE_ID
+  apiKey: "AIzaSyCEuHNBQkAHEsu6_wrRKKlb7ePTGmrzu6k",
+  authDomain: "splitsync-afa9c.firebaseapp.com",
+  projectId: "splitsync-afa9c",
+  storageBucket: "splitsync-afa9c.firebasestorage.app",
+  messagingSenderId: "40080835390",
+  appId: "1:40080835390:web:5d5a1bc7cb71081224226f",
+  databaseId: "ai-studio-splitcommon-2e4bf60a-aec9-4bd8-98f1-f174d4c152e0"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Firestore with your custom database ID
+// Initialize Firestore with custom database ID
 export const db = getFirestore(app, firebaseConfig.databaseId);
 
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
-// Connection verification
+// Connection verification according to skill guidelines
 async function testConnection() {
   try {
     await getDocFromServer(doc(db, "test", "connection"));
