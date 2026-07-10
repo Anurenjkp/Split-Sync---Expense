@@ -3,24 +3,25 @@ import { getFirestore, getDocFromServer, doc } from "firebase/firestore";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB2ZdUFoADuwTXSay5ubE-rW0tLRpfSbf4",
-  authDomain: "herculian-amplifier-2gtt6.firebaseapp.com",
-  projectId: "herculian-amplifier-2gtt6",
-  storageBucket: "herculian-amplifier-2gtt6.firebasestorage.app",
-  messagingSenderId: "208255867702",
-  appId: "1:208255867702:web:c991e5aaa72181d7013197",
-  databaseId: "ai-studio-splitcommon-2e4bf60a-aec9-4bd8-98f1-f174d4c152e0"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  databaseId: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Firestore with custom database ID
+// Initialize Firestore with your custom database ID
 export const db = getFirestore(app, firebaseConfig.databaseId);
 
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
-// Connection verification according to skill guidelines
+// Connection verification
 async function testConnection() {
   try {
     await getDocFromServer(doc(db, "test", "connection"));
