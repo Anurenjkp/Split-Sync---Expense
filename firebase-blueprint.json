@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "A user profile in the system",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique user ID" },
+        "email": { "type": "string", "description": "The email of the user" },
+        "displayName": { "type": "string", "description": "The display name of the user" },
+        "photoURL": { "type": "string", "description": "The profile photo URL" },
+        "createdAt": { "type": "string", "description": "ISO timestamp when the user registered" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    },
+    "room": {
+      "title": "Room",
+      "description": "An expense group / room (e.g., trip, apartment)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique room ID" },
+        "name": { "type": "string", "description": "The name of the room" },
+        "adminId": { "type": "string", "description": "The user ID of the Room Creator (Admin)" },
+        "currency": { "type": "string", "description": "Currency code like USD, EUR, etc." },
+        "createdAt": { "type": "string", "description": "ISO timestamp of room creation" }
+      },
+      "required": ["id", "name", "adminId", "currency", "createdAt"]
+    },
+    "roomMember": {
+      "title": "Room Member",
+      "description": "A subcollection document linking a user to a room",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The user ID of the member" },
+        "email": { "type": "string", "description": "The email of the member" },
+        "displayName": { "type": "string", "description": "The display name of the member" },
+        "photoURL": { "type": "string", "description": "The profile photo URL" },
+        "joinedAt": { "type": "string", "description": "ISO timestamp when the member joined" }
+      },
+      "required": ["userId", "email", "displayName", "joinedAt"]
+    },
+    "transaction": {
+      "title": "Transaction",
+      "description": "An expense transaction in a room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique transaction ID" },
+        "payerId": { "type": "string", "description": "User ID of the member who paid" },
+        "amount": { "type": "number", "description": "Total amount paid" },
+        "description": { "type": "string", "description": "Title or description of the transaction" },
+        "category": { "type": "string", "enum": ["Food", "Grocery", "Other"], "description": "Expense category" },
+        "commonAmount": { "type": "number", "description": "Amount split equally among the commonSplitMembers" },
+        "commonSplitMembers": { "type": "array", "description": "Array of user IDs who split the commonAmount" },
+        "individualItems": { "type": "array", "description": "Array of individual specific items with amounts and userIds" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of expense" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last update" }
+      },
+      "required": ["id", "payerId", "amount", "description", "category", "commonAmount", "commonSplitMembers", "individualItems", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profile collection"
+    },
+    "/rooms/{roomId}": {
+      "schema": "room",
+      "description": "Groups or rooms collection"
+    },
+    "/rooms/{roomId}/members/{memberId}": {
+      "schema": "roomMember",
+      "description": "Subcollection of users belonging to the room"
+    },
+    "/rooms/{roomId}/transactions/{transactionId}": {
+      "schema": "transaction",
+      "description": "Subcollection of expenses recorded inside the room"
+    }
+  }
+}

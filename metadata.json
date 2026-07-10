@@ -1,0 +1,8 @@
+{
+  "name": "Split&Sync",
+  "description": "Smart bill splitter and roommate expense splitting engine with advanced itemized calculation",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
